@@ -93,7 +93,7 @@ export default function Simulator({ d }: { d: AppData }) {
               ))}
             </div>
             <div className="env-desc">
-              {env} {e.name}: S = {e.s_mult}S0, h = {e.h_mult}h0
+              {env} {e.name}: S = {e.s_mult === 1 ? "" : e.s_mult}S0, h = {e.h_mult === 1 ? "" : e.h_mult}h0
             </div>
           </div>
           <div className="ctrl row">
