@@ -1,0 +1,3 @@
+﻿basis,rows,orders,customers,items,date_min,date_max,date_na,price_outlier_upper
+원자료,285941,24532,238,21143,2024-01-02,2029-12-20,0,729.0
+정제 후,212661,24512,238,20657,2024-01-02,2029-12-20,0,729.0

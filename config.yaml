@@ -1,0 +1,50 @@
+# 분석 전체에서 쓰는 가정값과 경로. 숫자는 여기서만 바꾼다.
+
+paths:
+  raw_dir: data/raw
+  raw_pattern: "*_full_anonymus_v2_final.csv"
+  outputs: analysis/outputs
+  figures: analysis/outputs/figures
+  demo_data: demo/public/data
+  deck: deck/final_presentation.pptx
+
+data:
+  # 파일명 연도는 익명화된 시간축. 첫 해를 Y1로 둔다
+  first_file_year: 2024
+  n_years: 6
+  sep: ";"
+
+abc:
+  a_cut: 0.70
+  b_cut: 0.90
+
+eoq:
+  S0: 50        # 기준 발주비 (가정, PRICE_EXACT와 같은 통화단위)
+  h0: 0.20      # 기준 연간 보유비율 (가정)
+  q_list: [1, 2, 5]
+  q_min: 1      # Q* 하한
+  monthly_orders: 12
+  envs:
+    A: {name: 저비용,      s_mult: 0.5, h_mult: 0.5}
+    B: {name: 기준,        s_mult: 1.0, h_mult: 1.0}
+    C: {name: 발주비 상승, s_mult: 1.5, h_mult: 1.0}
+    D: {name: 보유비 상승, s_mult: 1.0, h_mult: 1.5}
+    E: {name: 동시 상승,   s_mult: 1.5, h_mult: 1.5}
+
+deck:
+  course: AI 기반 생산운영관리
+  team: [백도현, 상예은, 정기흔, 정수한, 허윤성]
+  demo_url: https://kh1211-jeong.github.io/spare-parts-abc-eoq/
+
+# PPT 17번 슬라이드와 데모 About 화면이 같이 쓰는 문구
+texts:
+  limits:
+    - 구매수량, 발주비, 보유비, 리드타임, 재고 정보 없음
+    - 중복 기준상 같은 주문 안에서 설비만 다른 동일 품목 행이 합쳐짐
+    - 연도는 익명화된 시간축 (Y1~Y6)
+    - 고객사 주문 기록이므로 공급사 재고 관점과 다를 수 있음
+  principles:
+    - EOQ는 관측된 거래빈도·단가에 명시적 가정을 결합한 상대 비교임
+    - 절감률은 가상의 월 1회 정책 대비 비율이며 실제 절감액이 아님
+    - 장기 보관에 따른 노후화, 수량 할인은 반영하지 않음
+    - 리드타임이 없어 ROP와 안전재고는 추정하지 않음

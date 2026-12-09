@@ -1,0 +1,26 @@
+# 원본 데이터 (외부 배포본, 용량 큼)
+data/raw/
+
+# 로컬 작업 설정
+CLAUDE.md
+.claude/
+
+# 제출 문서 (개인정보 포함)
+*.pdf
+
+# 중간 산출물
+analysis/outputs/*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+demo/dist/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
